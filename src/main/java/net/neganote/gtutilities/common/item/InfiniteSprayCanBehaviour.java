@@ -288,7 +288,7 @@ public class InfiniteSprayCanBehaviour implements IInteractionItem, IAddInformat
 
         else if (first instanceof IPipeNode pipe) {
             var collected = BreadthFirstBlockSearch.conditionalSearch(IPipeNode.class, pipe,
-                    first.getLevel(), IPipeNode::getBlockPos,
+                    first.getLevel(), (pipeBlock) -> pipeBlock.self().getBlockPos(),
                     gtPipePredicate, limit, limit * 6);
             paintPaintables(collected, color);
             return true;
